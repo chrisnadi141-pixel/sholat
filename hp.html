@@ -284,8 +284,8 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 
 /* ===== SLIDESHOW GAMBAR (berhenti saat adzan/iqomah) ===== */
-var bg = ["pengumuman1.jpg?v=1","pengumuman2.jpg?v=1","pengumuman3.jpg?v=1","pengumuman5.jpg?v=1","pengumuman6.jpg?v=1","pengumuman7.jpg?v=1","imam.jpg?v=1"], bgIdx = 0;
-var SLIDE_AKTIF = false; 
+var bg = ["nur1.jpg?v=1","nur2.jpg?v=1","nur3.jpg?v=1","nur4.jpg?v=1"], bgIdx = 0;
+var SLIDE_AKTIF = true; 
 setInterval(function () {
   if (!SLIDE_AKTIF || isNearAdzan) return;
   $('gambarTengah').setAttribute('src', bg[bgIdx]);
