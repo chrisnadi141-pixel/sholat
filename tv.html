@@ -351,7 +351,7 @@ setInterval(updateCountdown, 1000);
 
 /* ===== SLIDESHOW GAMBAR (berhenti saat adzan/iqomah) ===== */
 var bg = ["nur1.jpg?v=1","nur2.jpg?v=1","nur3.jpg?v=1","nur4.jpg?v=1"], bgIdx = 0;
-var SLIDE_AKTIF = false;   // false = slide JPG mati, true = slide JPG jalan
+var SLIDE_AKTIF = true;   // false = slide JPG mati, true = slide JPG jalan
 setInterval(function () {
   if (!SLIDE_AKTIF || isNearAdzan) return;
   $('gambarTengah').setAttribute('src', bg[bgIdx]);
