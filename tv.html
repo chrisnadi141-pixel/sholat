@@ -40,6 +40,13 @@ body {
 #tanggalDisplay { font-size:1.5rem; line-height:1.3; }
 #hijriDisplay { font-size:1.1rem; color:#ffd966; line-height:1.3; }
 
+/* HARI BESAR */
+#hariBesarBox {
+  display:inline-block; margin-top:6px; padding:6px 12px; border-radius:10px;
+  background:rgba(0,0,0,.55); color:#ffd966; font-size:1rem; font-weight:600;
+  line-height:1.2; white-space:nowrap;
+}
+
 /* GAMBAR UTAMA */
 .main-content {
   position:fixed; left:0; right:0; top:150px; bottom:75px;
@@ -93,6 +100,7 @@ html.portrait .countdown { padding: calc(.6 * var(--u, 1vh)) 10px !important; fo
   <div class="header-right">
     <div id="tanggalDisplay"></div>
     <div id="hijriDisplay"></div>
+    <div id="hariBesarBox"><span id="hariBesarText">Memuat hari besar Islam...</span></div>
   </div>
 </div>
 
@@ -219,13 +227,13 @@ var DURASI_SHOLAT = 5 * 60 * 1000;         // 5 menit
 
 /* ===== LAMA IQOMAH (DETIK) - ubah angka di sini ===== */
 var IQOMAH_DETIK = {
-  Subuh:   780,   // 13 menit
+  Subuh:   600,   // 10 menit
   Dzuhur:  360,   // 6 menit
-  Ashar:   480,   // 8 menit
-  Maghrib: 300,   // 5 menit
-  Isya:    480    // 8 menit
+  Ashar:   180,   // 3 menit
+  Maghrib: 360,   // 6 menit
+  Isya:    360    // 6 menit
 };
-var IQOMAH_DEFAULT_DETIK = 480;
+var IQOMAH_DEFAULT_DETIK = 360;
 var iqomahSudahMulai = {};   // penanda iqomah yang sudah dijalankan
 
 function updateCountdown() {
@@ -342,7 +350,7 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 
 /* ===== SLIDESHOW GAMBAR (berhenti saat adzan/iqomah) ===== */
-var bg = ["nur1.jpg?v=1","nur2.jpg?v=1","nur3.jpg?v=1","nur5.jpg?v=1","nur6.jpg?v=1","nur7.jpg?v=1","imam.jpg?v=1"], bgIdx = 0;
+var bg = ["nur1.jpg?v=1","nur2.jpg?v=1","nur3.jpg?v=1","nur4.jpg?v=1"], bgIdx = 0;
 var SLIDE_AKTIF = false;   // false = slide JPG mati, true = slide JPG jalan
 setInterval(function () {
   if (!SLIDE_AKTIF || isNearAdzan) return;
@@ -392,6 +400,36 @@ setInterval(function () {
   document.addEventListener('contextmenu', function (e) {
     e.preventDefault();
   });
+})();
+</script>
+<!-- ================= HARI BESAR ISLAM ================= -->
+<script>
+(function () {
+  // m = bulan Masehi, d = tanggal (perkiraan tahun 2027, sama dengan des.html)
+  var hariBesar = [
+    {n:"Awal Ramadhan",        m:2, d:8},
+    {n:"Nuzulul Qur'an",       m:2, d:24},
+    {n:"Idul Fitri",           m:3, d:11},
+    {n:"Idul Adha",            m:5, d:17},
+    {n:"Tahun Baru Islam",     m:6, d:6},
+    {n:"Maulid Nabi (ﷺ)",      m:8, d:15},
+    {n:"Isra Mi'raj Nabi (ﷺ)", m:1, d:5}
+  ];
+  function updateHariBesar() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var dekat = null, sel = 9999;
+    hariBesar.forEach(function (h) {
+      var t = new Date(today.getFullYear(), h.m - 1, h.d);
+      if (t < today) t.setFullYear(t.getFullYear() + 1);
+      var s = Math.round((t - today) / 86400000);
+      if (s < sel) { sel = s; dekat = h; }
+    });
+    document.getElementById("hariBesarText").textContent =
+      dekat.n + " — " + (sel === 0 ? "Hari ini" : sel + " hari");
+  }
+  updateHariBesar();
+  setInterval(updateHariBesar, 60000);   // TV menyala terus: perbarui tiap menit
 })();
 </script>
 </body>
